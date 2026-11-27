@@ -13,18 +13,32 @@ WORKDIR /opt/src
 RUN set -x \
     && apt-get update \
     && apt-get install -y --no-install-recommends \
-         ca-certificates curl jq \
+         ca-certificates curl \
     && ARCH=$(uname -m) \
     && if [ "$ARCH" = "x86_64" ]; then ARCH_LABEL="amd64"; \
        elif [ "$ARCH" = "aarch64" ]; then ARCH_LABEL="arm64"; \
        else echo "Unsupported architecture: $ARCH" >&2; exit 1; fi \
-    && CADDY_VER=$(curl -fsSL --connect-timeout 15 --max-time 60 \
-         "https://api.github.com/repos/caddyserver/caddy/releases/latest" \
-         | jq -er '.tag_name | ltrimstr("v")') \
-    && printf '%s\n' "$CADDY_VER" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+$' \
-    && curl -fsSL --connect-timeout 15 --max-time 120 "https://github.com/caddyserver/caddy/releases/download/v${CADDY_VER}/caddy_${CADDY_VER}_linux_${ARCH_LABEL}.tar.gz" \
+    && latest_release_tag() { \
+         releases="https://github.com/$1/releases"; \
+         if ! redirect=$(curl -q -fsSI --proto '=https' \
+               --connect-timeout 10 --max-time 30 --retry 3 --retry-max-time 60 \
+               --output /dev/null --write-out '%{redirect_url}' "$releases/latest"); then \
+           printf 'Failed to resolve latest release for %s\n' "$1" >&2; return 1; \
+         fi; \
+         tag=${redirect#"$releases/tag/"}; \
+         case "$tag" in *[!v0123456789.]*) tag= ;; esac; \
+         if ! printf '%s\n' "$tag" | grep -Eq '^v[0-9]+([.][0-9]+){2}$'; then \
+           printf 'Invalid latest release redirect for %s\n' "$1" >&2; return 1; \
+         fi; \
+         printf '%s\n' "$tag"; \
+       } \
+    && CADDY_TAG=$(latest_release_tag caddyserver/caddy) \
+    && CADDY_VER=${CADDY_TAG#v} \
+    && curl -q -fsSL --proto '=https' --proto-redir '=https' --connect-timeout 15 --max-time 120 \
+         "https://github.com/caddyserver/caddy/releases/download/${CADDY_TAG}/caddy_${CADDY_VER}_linux_${ARCH_LABEL}.tar.gz" \
          -o /tmp/caddy.tar.gz \
-    && curl -fsSL --connect-timeout 15 --max-time 60 "https://github.com/caddyserver/caddy/releases/download/v${CADDY_VER}/caddy_${CADDY_VER}_checksums.txt" \
+    && curl -q -fsSL --proto '=https' --proto-redir '=https' --connect-timeout 15 --max-time 60 \
+         "https://github.com/caddyserver/caddy/releases/download/${CADDY_TAG}/caddy_${CADDY_VER}_checksums.txt" \
          -o /tmp/caddy-checksums.txt \
     && CADDY_SHA512=$(awk -v archive="caddy_${CADDY_VER}_linux_${ARCH_LABEL}.tar.gz" \
          '$2 == archive { hash = $1; count++ } END { if (count != 1 || length(hash) != 128 || hash !~ /^[0-9a-f]+$/) exit 1; print hash }' /tmp/caddy-checksums.txt) \
@@ -32,7 +46,6 @@ RUN set -x \
     && tar -xzf /tmp/caddy.tar.gz -C /usr/local/bin caddy \
     && chmod 755 /usr/local/bin/caddy \
     && rm -f /tmp/caddy.tar.gz /tmp/caddy-checksums.txt \
-    && apt-get purge -y jq \
     && apt-get autoremove -y \
     && rm -rf /var/lib/apt/lists/* \
     && mkdir -p /var/lib/mcp
