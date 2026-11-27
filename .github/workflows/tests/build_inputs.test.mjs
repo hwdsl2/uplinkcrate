@@ -9,7 +9,8 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../.
 const dockerfile = readFileSync(path.join(root, 'Dockerfile'), 'utf8');
 
 test('Caddy retains latest-release discovery and verifies the matching release checksum', () => {
-  assert(dockerfile.includes('https://api.github.com/repos/caddyserver/caddy/releases/latest'));
+  assert(dockerfile.includes('$(latest_release_tag caddyserver/caddy)'));
+  assert(dockerfile.includes("--write-out '%{redirect_url}'"));
   assert(!/CADDY_VER=\d/.test(dockerfile), 'Caddy must not have a fixed version');
   assert(dockerfile.includes('caddy_${CADDY_VER}_checksums.txt'));
   const verify = dockerfile.indexOf('sha512sum -c -');
