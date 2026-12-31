@@ -8,8 +8,6 @@
 
 通过 UplinkCrate，为 AI 客户端提供经过身份验证的多个 [MCP](https://modelcontextprotocol.io/) 工具服务器访问。基于 [MCPHub](https://github.com/samanhappy/mcphub) 和 Caddy 身份验证代理，提供 Streamable HTTP 和 SSE 访问、服务器路由，以及自托管工具网关的仪表板。
 
-> 本项目原名为 `docker-mcp-gateway`，由 [hwdsl2](https://github.com/hwdsl2) 维护。Docker 镜像名称仍为 `hwdsl2/mcp-gateway`。
-
 **功能特性：**
 
 - **默认安全：** MCP 强制认证支持引导密钥和在仪表板中创建的限定范围密钥；Caddy 仍要求使用引导密钥访问仪表板和管理路由。
