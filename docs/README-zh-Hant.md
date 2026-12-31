@@ -22,7 +22,7 @@
 - **LiteLLM 整合：** 與 LiteLLM（包括 [GatewayCrate](https://github.com/hwdsl2/gatewaycrate)）配合，為相容的 LLM 提供 MCP 工具存取。
 - **自動建置：** 透過 [GitHub Actions](https://github.com/hwdsl2/uplinkcrate/actions) 自動建置和發布
 
-也可作為 [Self-Hosted AI Stack](https://github.com/hwdsl2/self-hosted-ai-stack/blob/main/docs/README-zh-Hant.md) 的一部分使用，一條命令即可部署完整的自託管 AI 技術堆疊。
+**另提供：** [GatewayCrate](https://github.com/hwdsl2/gatewaycrate/blob/main/docs/README-zh-Hant.md)（模型請求路由）、[InferCrate](https://github.com/hwdsl2/infercrate/blob/main/docs/README-zh-Hant.md)（在本機執行語言模型）和 [Self-Hosted AI Stack](https://github.com/hwdsl2/self-hosted-ai-stack/blob/main/docs/README-zh-Hant.md)（可呼叫工具的 AI 助理）。
 
 > 📘 **The Self-Hosted AI Builder’s Guide** 說明如何設定此服務，並將其與其他自架 AI 工具整合。 **電子書現價 $0.99**（[Kindle](https://books2read.com/aiguide?store=amazon)、[Google Play](https://books2read.com/aiguide?store=google)） · [平裝書](https://books2read.com/aiguide?store=amazon-paperback&format=PAPERBACK)
 

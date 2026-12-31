@@ -22,7 +22,7 @@
 - **Интеграция с LiteLLM:** подключите LiteLLM, включая [GatewayCrate](https://github.com/hwdsl2/gatewaycrate), чтобы предоставить совместимым LLM доступ к инструментам MCP.
 - **Автоматическая сборка:** образы автоматически собираются и публикуются через [GitHub Actions](https://github.com/hwdsl2/uplinkcrate/actions).
 
-Также доступен в составе [Self-Hosted AI Stack](https://github.com/hwdsl2/self-hosted-ai-stack/blob/main/docs/README-ru.md), который развёртывает полный AI-стек на собственном сервере одной командой.
+**Также доступно:** [GatewayCrate](https://github.com/hwdsl2/gatewaycrate/blob/main/docs/README-ru.md) для маршрутизации запросов к моделям, [InferCrate](https://github.com/hwdsl2/infercrate/blob/main/docs/README-ru.md) для локального запуска языковых моделей и [Self-Hosted AI Stack](https://github.com/hwdsl2/self-hosted-ai-stack/blob/main/docs/README-ru.md) для создания AI-ассистентов с доступом к инструментам.
 
 > 📘 **The Self-Hosted AI Builder’s Guide** показывает, как настроить этот сервис и подключить его к другим инструментам ИИ в собственной инфраструктуре. **Электронная книга сейчас за $0.99** ([Kindle](https://books2read.com/aiguide?store=amazon) и [Google Play](https://books2read.com/aiguide?store=google)) · [Книга в мягкой обложке](https://books2read.com/aiguide?store=amazon-paperback&format=PAPERBACK)
 
